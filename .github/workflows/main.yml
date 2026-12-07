@@ -1,9 +1,7 @@
-cat << 'EOF' > main.yml
 name: Run Unit Tests
 
 on:
   push:
-    branches: [ main ]
 
 jobs:
   test:
@@ -15,13 +13,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
       - name: Run unit tests
         run: python -m unittest discover -v
-EOF
